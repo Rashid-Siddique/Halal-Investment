@@ -1,0 +1,26 @@
+[
+  {
+    "symbol": "TCS",
+    "name": "Tata Consultancy Services",
+    "sector": "IT Services",
+    "isHalal": true
+  },
+  {
+    "symbol": "INFY",
+    "name": "Infosys Limited",
+    "sector": "IT Services",
+    "isHalal": true
+  },
+  {
+    "symbol": "WIPRO",
+    "name": "Wipro Limited",
+    "sector": "IT Services",
+    "isHalal": true
+  },
+  {
+    "symbol": "HCLTECH",
+    "name": "HCL Technologies",
+    "sector": "IT Services",
+    "isHalal": true
+  }
+]
