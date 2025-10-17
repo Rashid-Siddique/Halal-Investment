@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Company Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container my-5">
+    <h2 id="company-name">Loading...</h2>
+    <p id="current-price">Fetching current price...</p>
+
+    <!-- Spinner -->
+    <div id="spinner" class="text-center my-4">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Company Info Card -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h4 id="company-fullname">Loading company name...</h4>
+        <p id="company-description">Loading description...</p>
+        <ul>
+          <li><strong>Sector:</strong> <span id="company-sector">N/A</span></li>
+          <li><strong>Industry:</strong> <span id="company-industry">N/A</span></li>
+        </ul>
+        <a id="company-website" href="#" target="_blank">Visit Website</a>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <canvas id="lineChart" width="600" height="300"></canvas>
+    <canvas id="volumeChart" width="600" height="200" class="mt-5"></canvas>
+
+    <a href="stocks.html" class="btn btn-primary mt-4">← Back to Initial Stocks</a>
+  </div>
+
+  <script>
+  const params = new URLSearchParams(window.location.search);
+  const symbol = params.get("symbol") || "TCS";
+  document.getElementById("company-name").innerText = `${symbol} Details`;
+
+  const API_KEY = "082bea7927msh0794aa6f566d111p187111jsn9ed120415a7f"; // use your actual key
+
+  const headers = {
+    "X-RapidAPI-Key": API_KEY,
+    "X-RapidAPI-Host": "indian-stock-exchange-api2.p.rapidapi.com"
+  };
+
+  // ✅ Fetch company profile
+  fetch(`https://indian-stock-exchange-api2.p.rapidapi.com/company_profile?symbol=${symbol}`, { headers })
+  .then(res => res.json())
+  .then(info => {
+    console.log("Company API Response:", info);  // 👈 check what API actually returns
+    document.getElementById("company-fullname").innerText = info.name || "N/A";
+    document.getElementById("company-description").innerText = info.description || "N/A";
+    document.getElementById("company-sector").innerText = info.sector || "N/A";
+    document.getElementById("company-industry").innerText = info.industry || "N/A";
+    document.getElementById("company-website").href = info.website || "#";
+  })
+  .catch(err => console.error("Company info error:", err));
+
+  // ✅ Fetch current price
+  fetch(`https://indian-stock-exchange-api2.p.rapidapi.com/stock_price?symbol=${symbol}`, { method: "GET", headers })
+    .then(res => {
+      if (!res.ok) throw new Error("Price fetch failed");
+      return res.json();
+    })
+    .then(data => {
+      if (!data || !data.price) throw new Error("Missing price data");
+      document.getElementById("current-price").innerText = `Current Price: ₹${data.price.toFixed(2)}`;
+    })
+    .catch(err => {
+      console.error("Price fetch error:", err);
+      document.getElementById("current-price").innerText = "Price not available.";
+    });
+
+  // ✅ Fetch historical data
+  fetch(`https://indian-stock-exchange-api2.p.rapidapi.com/historical_data?symbol=${symbol}&range=7d`, { method: "GET", headers })
+    .then(res => {
+      if (!res.ok) throw new Error("Historical data fetch failed");
+      return res.json();
+    })
+    .then(data => {
+      if (!data || data.length === 0) throw new Error("No historical data");
+
+      const dates = data.map(entry => entry.date);
+      const prices = data.map(entry => entry.close);
+      const volumes = data.map(entry => entry.volume);
+
+      new Chart(document.getElementById("lineChart"), {
+        type: 'line',
+        data: {
+          labels: dates,
+          datasets: [{
+            label: `${symbol} Closing Price`,
+            data: prices,
+            borderColor: 'blue',
+            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { ticks: { autoSkip: false } },
+            y: { beginAtZero: false }
+          }
+        }
+      });
+
+      new Chart(document.getElementById("volumeChart"), {
+        type: 'bar',
+        data: {
+          labels: dates,
+          datasets: [{
+            label: `${symbol} Volume`,
+            data: volumes,
+            backgroundColor: 'rgba(255, 99, 132, 0.5)',
+            borderColor: 'rgba(255, 99, 132, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { ticks: { autoSkip: false } },
+            y: { beginAtZero: true }
+          }
+        }
+      });
+
+      document.getElementById("spinner").style.display = "none";
+    })
+    .catch(err => {
+      console.error("Chart data error:", err);
+      document.getElementById("spinner").style.display = "none";
+    });
+</script>
+</body>
+</html>

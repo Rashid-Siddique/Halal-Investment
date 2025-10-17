@@ -25,12 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 filteredStocks.forEach(stock => {
                     const row = document.createElement('tr');
                     row.innerHTML = `
-                        <td>${stock.name}</td>
-                        <td>${stock.symbol}</td>
-                        <td>${stock.sector}</td>
-                        <td>${stock.isHalal ? '✅ Yes' : '❌ No'}</td>
-                        <td>${stock.notes || ''}</td>
-                    `;
+    <td><a href="company.html?symbol=${stock.symbol}">${stock.name}</a></td>
+    <td>${stock.symbol}</td>
+    <td>${stock.sector}</td>
+    <td>${stock.isHalal ? '✅ Yes' : '❌ No'}</td>
+    <td><a class="btn btn-sm btn-outline-primary" href="company.html?symbol=${stock.symbol}">View</a></td>
+`;
                     stocksTableBody.appendChild(row);
                 });
             }

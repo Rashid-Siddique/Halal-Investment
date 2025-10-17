@@ -22,5 +22,179 @@
     "name": "HCL Technologies",
     "sector": "IT Services",
     "isHalal": true
+  },
+  {
+    "symbol": "ADANIENT",
+    "name": "Adani Enterprises Ltd",
+    "sector": "Trading / Commodities",
+    "isHalal": true
+  },
+  {
+    "symbol": "TATAMOTORS",
+    "name": "Tata Motors Ltd",
+    "sector": "Automobiles & Auto-Ancillaries",
+    "isHalal": true
+  },
+  {
+    "symbol": "BAJAJ_AUTO",
+    "name": "Bajaj Auto Ltd",
+    "sector": "Automobiles",
+    "isHalal": true
+  },
+  {
+    "symbol": "COALINDIA",
+    "name": "Coal India Ltd",
+    "sector": "Energy / Mining",
+    "isHalal": true
+  },
+  {
+    "symbol": "ASIANPAINT",
+    "name": "Asian Paints Ltd",
+    "sector": "Consumer Goods / Paints",
+    "isHalal": true
+  },
+  {
+    "symbol": "NESTLEIND",
+    "name": "Nestle India Ltd",
+    "sector": "FMCG / Foods",
+    "isHalal": true
+  },
+  {
+    "symbol": "TATASTEEL",
+    "name": "Tata Steel Ltd",
+    "sector": "Metals / Mining",
+    "isHalal": true
+  },
+  {
+    "symbol": "IOC",
+    "name": "Indian Oil Corporation Ltd",
+    "sector": "Oil & Gas",
+    "isHalal": true
+  },
+  {
+    "symbol": "GRASIM",
+    "name": "Grasim Industries Ltd",
+    "sector": "Cement / Chemicals",
+    "isHalal": true
+  },
+  {
+    "symbol": "DLF",
+    "name": "DLF Ltd",
+    "sector": "Real Estate",
+    "isHalal": true
+  },
+  {
+    "symbol": "HINDZINC",
+    "name": "Hindustan Zinc Ltd",
+    "sector": "Metals",
+    "isHalal": true
+  },
+  {
+    "symbol": "EICHERMOT",
+    "name": "Eicher Motors Ltd",
+    "sector": "Automobiles",
+    "isHalal": true
+  },
+  {
+    "symbol": "TRENT",
+    "name": "Trent Ltd",
+    "sector": "Retail / Consumer",
+    "isHalal": true
+  },
+  {
+    "symbol": "TVSMOTOR",
+    "name": "TVS Motor Company Ltd",
+    "sector": "Automobiles",
+    "isHalal": true
+  },
+  {
+    "symbol": "HINDALCO",
+    "name": "Hindalco Industries Ltd",
+    "sector": "Metals",
+    "isHalal": true
+  },
+  {
+    "symbol": "DIVISLAB",
+    "name": "Divis Laboratories Ltd",
+    "sector": "Pharmaceuticals / Healthcare",
+    "isHalal": true
+  },
+  {
+    "symbol": "LTIM",
+    "name": "LTI Mindtree Ltd",
+    "sector": "IT / Technology",
+    "isHalal": true
+  },
+  {
+    "symbol": "VARUNBEV",
+    "name": "Varun Beverages Ltd",
+    "sector": "FMCG / Beverages",
+    "isHalal": true
+  },
+  {
+    "symbol": "PIDILITE",
+    "name": "Pidilite Industries Ltd",
+    "sector": "Chemicals / Adhesives",
+    "isHalal": true
+  },
+  {
+    "symbol": "TECHM",
+    "name": "Tech Mahindra Ltd",
+    "sector": "IT / Technology",
+    "isHalal": true
+  },
+  {
+    "symbol": "BRITANNIA",
+    "name": "Britannia Industries Ltd",
+    "sector": "FMCG / Foods",
+    "isHalal": true
+  },
+  {
+    "symbol": "AMBUJACEM",
+    "name": "Ambuja Cements Ltd",
+    "sector": "Cement",
+    "isHalal": true
+  },
+  {
+    "symbol": "BPCL",
+    "name": "Bharat Petroleum Corporation Ltd",
+    "sector": "Oil & Gas",
+    "isHalal": true
+  },
+  {
+    "symbol": "CIPLA",
+    "name": "Cipla Ltd",
+    "sector": "Pharmaceuticals",
+    "isHalal": true
+  },
+  {
+    "symbol": "GODREJCP",
+    "name": "Godrej Consumer Products Ltd",
+    "sector": "FMCG / Consumer Goods",
+    "isHalal": true
+  },
+  {
+    "symbol": "TORNTPHARM",
+    "name": "Torrent Pharmaceuticals Ltd",
+    "sector": "Pharmaceuticals",
+    "isHalal": true
+  },
+  {
+    "symbol": "GAIL",
+    "name": "GAIL (India) Ltd",
+    "sector": "Oil & Gas",
+    "isHalal": true
+  },
+  {
+    "symbol": "SIEMENS",
+    "name": "Siemens Ltd",
+    "sector": "Engineering / Conglomerate",
+    "isHalal": true
+  },
+  {
+    "symbol": "BOSCHLTD",
+    "name": "Bosch Ltd",
+    "sector": "Automobiles / Auto Components",
+    "isHalal": true
   }
 ]
